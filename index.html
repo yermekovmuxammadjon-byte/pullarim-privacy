@@ -27,7 +27,7 @@ p,li{margin:6px 0}ul{padding-left:20px}.mute{color:var(--mute);font-size:14px}a{
 <p>Pullarim — shaxsiy moliya ilovasi (daromad, xarajat, byudjet, qarz, maqsadlar va AI maslahatchi). Bu sahifada ilova qanday ma’lumotlar bilan ishlashi va ular qayerga yuborilishi aytilgan.</p>
 
 <h2>1. Ma’lumotlaringiz telefoningizda</h2>
-<p>Oddiy foydalanish uchun hisob, parol yoki login kerak emas. Moliyaviy yozuvlar (tranzaksiyalar, byudjetlar, qarzlar, maqsadlar va sozlamalar) telefoningizda AES-256-GCM bilan shifrlanib saqlanadi; kalit telefonning xavfsiz xotirasida turadi. Biz bu yozuvlarni AI so‘rovi bo‘lmasa o‘z serverimizga yubormaymiz. Faqat ilova egasi uchun mo‘ljallangan yashirin Developer Mode ixtiyoriy Google Sign-In ishlatadi: ID tokenidagi tasdiqlangan email va Google hisob identifikatori Cloudflare Worker’da allowlist bo‘yicha tekshiriladi. Token Pullarim serverida saqlanmaydi.</p>
+<p>Oddiy foydalanish uchun hisob, parol yoki login kerak emas. Moliyaviy yozuvlar (tranzaksiyalar, byudjetlar, qarzlar, maqsadlar va sozlamalar) telefoningizda AES-256-GCM bilan shifrlanib saqlanadi; kalit telefonning xavfsiz xotirasida turadi. Biz bu yozuvlarni AI so‘rovi bo‘lmasa o‘z serverimizga yubormaymiz. Faqat ilova egasi uchun mo‘ljallangan yashirin Developer Mode ixtiyoriy Google Sign-In ishlatadi: ID tokenidagi tasdiqlangan email Cloudflare Worker’dagi server allowlist bilan solishtiriladi; Google hisob identifikatori imzolangan token tarkibida qayta ishlanadi. Token Pullarim serverida saqlanmaydi.</p>
 
 <h2>2. AI maslahatchi: nima yuboriladi</h2>
 <p>AI maslahatchiga savol yozganingizda, ilova quyidagilarni tashqi xizmatga yuboradi:</p>
@@ -67,7 +67,7 @@ p,li{margin:6px 0}ul{padding-left:20px}.mute{color:var(--mute);font-size:14px}a{
 <p>Pullarim — приложение для личных финансов (доходы, расходы, бюджет, долги, цели и AI-помощник). Здесь описано, какие данные использует приложение и куда они отправляются.</p>
 
 <h2>1. Ваши данные на вашем телефоне</h2>
-<p>Для обычного использования аккаунт, пароль или вход не нужны. Финансовые записи (транзакции, бюджеты, долги, цели и настройки) хранятся на телефоне в зашифрованном виде AES-256-GCM; ключ находится в защищённом хранилище телефона. Мы не отправляем эти записи на свой сервер, если вы не используете AI. Скрытый Developer Mode предназначен только для владельца и по желанию использует Google Sign-In: подтверждённый email и идентификатор Google-аккаунта из ID token проверяются Cloudflare Worker по серверному allowlist. Токен не сохраняется на сервере Pullarim.</p>
+<p>Для обычного использования аккаунт, пароль или вход не нужны. Финансовые записи (транзакции, бюджеты, долги, цели и настройки) хранятся на телефоне в зашифрованном виде AES-256-GCM; ключ находится в защищённом хранилище телефона. Мы не отправляем эти записи на свой сервер, если вы не используете AI. Скрытый Developer Mode предназначен только для владельца и по желанию использует Google Sign-In: подтверждённый email из ID token сверяется с серверным allowlist в Cloudflare Worker; идентификатор Google-аккаунта обрабатывается как часть подписанного токена. Токен не сохраняется на сервере Pullarim.</p>
 
 <h2>2. AI-помощник: что отправляется</h2>
 <p>Когда вы задаёте вопрос AI-помощнику, приложение отправляет внешнему сервису:</p>
@@ -107,7 +107,7 @@ p,li{margin:6px 0}ul{padding-left:20px}.mute{color:var(--mute);font-size:14px}a{
 <p>Pullarim is a personal finance app (income, expenses, budgets, debts, goals and an AI assistant). This page explains what data the app handles and where it goes.</p>
 
 <h2>1. Your data stays on your phone</h2>
-<p>No account, password or sign-in is needed for normal use. Financial records (transactions, budgets, debts, goals and settings) are stored on your phone encrypted with AES-256-GCM; the key is kept in secure phone storage. We do not send these records to our server unless you use AI. The hidden Developer Mode is only for the app owner and optionally uses Google Sign-In: the verified email and Google account identifier in the ID token are checked by the Cloudflare Worker against a server-side allowlist. The token is not stored by Pullarim's server.</p>
+<p>No account, password or sign-in is needed for normal use. Financial records (transactions, budgets, debts, goals and settings) are stored on your phone encrypted with AES-256-GCM; the key is kept in secure phone storage. We do not send these records to our server unless you use AI. The hidden Developer Mode is only for the app owner and optionally uses Google Sign-In: the verified email in the ID token is matched against the server-side allowlist by the Cloudflare Worker; the Google account identifier is processed as part of the signed token. The token is not stored by Pullarim's server.</p>
 
 <h2>2. AI assistant: what is sent</h2>
 <p>When you ask the AI assistant a question, the app sends the following to an external service:</p>
